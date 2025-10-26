@@ -8,6 +8,11 @@ app.use(bodyParser.json());
 // 🔐 optionnel : protège avec un token simple pour éviter les abus
 const SECURITY_KEY = "secret123";
 
+// ✅ Route d'accueil pour test
+app.get("/", (req, res) => {
+  res.send("🚀 Serveur SMS en ligne sur Render !");
+});
+
 // 🔔 Route appelée à chaque nouvelle réservation
 app.post("/send-sms", async (req, res) => {
   const { key, nom, date } = req.body;
